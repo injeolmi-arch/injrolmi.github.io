@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animare — Design Studio</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --beige: #e8dece;
+      --sand: #d4c4ae;
+      --brown-light: #b8a48c;
+      --brown: #8c7355;
+      --brown-dark: #5c4a32;
+      --text-primary: #2e2318;
+      --text-secondary: #6b5640;
+      --text-muted: #9c8470;
+      --border: rgba(140, 115, 85, 0.18);
+      --border-strong: rgba(140, 115, 85, 0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(250, 248, 244, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(212, 196, 174, 0.35) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(184, 164, 140, 0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 5rem;
+    }
+
+    .hero-text {}
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--brown);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 34ch;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--brown);
+      padding-bottom: 0.3rem;
+      transition: gap 0.3s, color 0.2s;
+    }
+
+    .hero-cta:hover { gap: 1.2rem; color: var(--brown); }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+      height: 480px;
+    }
+
+    .hero-card {
+      background: var(--beige);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card:nth-child(1) { grid-row: span 2; }
+    .hero-card:nth-child(2) { background: var(--sand); }
+    .hero-card:nth-child(3) { background: var(--brown-light); }
+
+    .hero-card-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brown-dark);
+      opacity: 0.7;
+    }
+
+    .placeholder-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(92, 74, 50, 0.25);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 400;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .placeholder-img svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.35;
+    }
+
+    /* SECTION SHARED */
+    section { padding: 7rem 4rem; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brown);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--brown);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 4rem;
+    }
+
+    /* WORK SECTION */
+    .work { background: var(--warm-white); }
+
+    .work-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+
+    .work-category {}
+
+    .work-category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .work-category-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .work-category-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 40ch;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* Layout variants per category */
+    .layout-poster .imgs {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 1rem;
+      height: 360px;
+    }
+
+    .layout-reels .imgs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .layout-landscape .imgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      height: 360px;
+    }
+
+    .layout-logos .imgs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      height: 180px;
+    }
+
+    .layout-saas .imgs {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 1rem;
+      height: 320px;
+    }
+
+    .img-slot {
+      background: var(--beige);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .img-slot:nth-child(even) { background: var(--sand); }
+    .img-slot:nth-child(3n) { background: #ddd0bc; }
+
+    .img-slot:hover { transform: translateY(-3px); }
+
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-slot .ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--brown-light);
+    }
+
+    .img-slot .ph svg { width: 20px; height: 20px; opacity: 0.5; }
+
+    .img-slot .ph span {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left {}
+
+    .contact-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-big em { font-style: italic; color: var(--brown); }
+
+    .contact-sub {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 38ch;
+    }
+
+    .contact-right {
+      padding-top: 0.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: padding-left 0.25s;
+    }
+
+    .contact-link:first-child { border-top: 1px solid var(--border); }
+
+    .contact-link:hover { padding-left: 0.5rem; }
+
+    .contact-link-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--beige);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-link-icon svg { width: 15px; height: 15px; color: var(--brown); }
+
+    .contact-link-name {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .contact-link-handle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .arrow-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--brown-light);
+      transition: transform 0.2s;
+    }
+
+    .contact-link:hover .arrow-icon { transform: translate(3px, -3px); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow { animation: fadeUp 0.7s ease both; animation-delay: 0.1s; }
+    .hero-title   { animation: fadeUp 0.8s ease both; animation-delay: 0.25s; }
+    .hero-desc    { animation: fadeUp 0.8s ease both; animation-delay: 0.4s; }
+    .hero-cta     { animation: fadeUp 0.8s ease both; animation-delay: 0.55s; }
+    .hero-visual  { animation: fadeUp 0.9s ease both; animation-delay: 0.35s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 0 1.5rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { height: 320px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .work-category-header { flex-direction: column; gap: 0.5rem; }
+      .work-category-desc { text-align: left; max-width: 100%; }
+
+      /* posters — keep 2 col but auto height */
+      .layout-poster .imgs {
+        grid-template-columns: 1fr 1fr;
+        height: auto;
+      }
+      .layout-poster .imgs .img-slot { aspect-ratio: 3/4; }
+
+      /* landscape (product ads + infographics) — stack to 1 col */
+      .layout-landscape .imgs {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .layout-landscape .imgs .img-slot { aspect-ratio: 16/9; }
+
+      /* logos — 2 col grid, auto height */
+      .layout-logos .imgs {
+        grid-template-columns: 1fr 1fr;
+        height: auto;
+      }
+      .layout-logos .imgs .img-slot { aspect-ratio: 16/9; }
+
+      /* reels — 1 col on mobile, natural 9:16 height */
+      .layout-reels .imgs {
+        grid-template-columns: 1fr;
+      }
+
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Animare</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Design Studio</p>
+        <h1 class="hero-title">Visual<br/><em>stories</em><br/>worth<br/>telling.</h1>
+        <p class="hero-desc">Crafting purposeful design for brands that want to be remembered — from posters to product launches, every pixel earns its place.</p>
+        <a href="#work" class="hero-cta">
+          View Work
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 8h10M9 4l4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="hero1.jpg" alt="Animare — Design Studio" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <span class="hero-card-label">Featured</span>
+        </div>
+        <div class="hero-card">
+          <img src="hero2.jpg" alt="Visual Stories Worth Telling" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+        <div class="hero-card">
+          <img src="hero3.jpg" alt="Craft — Design & Identity" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-inner">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">What I Create</h2>
+
+      <div class="work-grid">
+
+        <!-- POSTERS -->
+        <div class="work-category layout-poster">
+          <div class="work-category-header">
+            <h3 class="work-category-name">Posters</h3>
+            <p class="work-category-desc">Bold visual statements for events, brands, and campaigns — designed to stop the scroll and hold the gaze.</p>
+          </div>
+          <div class="imgs">
+            <div class="img-slot"><img src="chaos-fest.png" alt="Chaos Fest event poster" /></div>
+            <div class="img-slot"><img src="frame.jpg" alt="Live Music Night — Groove Fest 2025" /></div>
+            <div class="img-slot"><img src="event-poster.png" alt="Velvet Sessions — Jazz Night" /></div>
+          </div>
+        </div>
+
+        <!-- PRODUCT / SAAS LAUNCH ADS -->
+        <div class="work-category layout-landscape">
+          <div class="work-category-header">
+            <h3 class="work-category-name">Product & SaaS Launch Ads</h3>
+            <p class="work-category-desc">High-conversion launch creatives for digital products — designed to drive signups, downloads, and clicks.</p>
+          </div>
+          <div class="imgs">
+            <div class="img-slot"><video src="productad-video.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+            <div class="img-slot"><img src="productad-image.png" alt="Product launch ad" /></div>
+          </div>
+        </div>
+
+        <!-- LOGOS -->
+        <div class="work-category layout-logos">
+          <div class="work-category-header">
+            <h3 class="work-category-name">Logos</h3>
+            <p class="work-category-desc">Timeless marks that carry a brand's identity — from wordmarks to full symbol systems.</p>
+          </div>
+          <div class="imgs">
+            <div class="img-slot"><img src="logo1.png" alt="Logo 1" /></div>
+            <div class="img-slot"><img src="logo2.png" alt="Logo 2" /></div>
+            <div class="img-slot"><img src="logo3.png" alt="Logo 3" /></div>
+            <div class="img-slot"><img src="logo4.png" alt="Logo 4" /></div>
+            <div class="img-slot"><img src="logo5.png" alt="Logo 5" /></div>
+          </div>
+        </div>
+
+        <!-- INFOGRAPHICS & DATA VISUALIZATION -->
+        <div class="work-category layout-landscape">
+          <div class="work-category-header">
+            <h3 class="work-category-name">Infographics & Data Visualization</h3>
+            <p class="work-category-desc">Complex information made visual — charts, data stories, and infographics that are as beautiful as they are clear.</p>
+          </div>
+          <div class="imgs">
+            <div class="img-slot"><img src="infographics-image.png" alt="Infographic" /></div>
+            <div class="img-slot" style="min-height:260px;"><video src="infographics-video.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+          </div>
+        </div>
+
+        <!-- SOCIAL MEDIA ADS / REELS -->
+        <div class="work-category layout-reels">
+          <div class="work-category-header">
+            <h3 class="work-category-name">Social Media Ads & Reels</h3>
+            <p class="work-category-desc">Scroll-stopping content optimised for Instagram, Facebook, and TikTok — motion-ready and platform-native.</p>
+          </div>
+          <div class="imgs" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; align-items:start;">
+            <div class="img-slot" style="aspect-ratio:9/16; height:auto;"><video src="reel1.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+            <div class="img-slot" style="aspect-ratio:9/16; height:auto;"><video src="reel2.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+            <div class="img-slot" style="aspect-ratio:9/16; height:auto;"><video src="reel3.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <p class="section-label">Get in Touch</p>
+          <h2 class="contact-big">Let's make something<br/><em>worth noticing.</em></h2>
+          <p class="contact-sub">Have a project in mind? Whether it's a brand refresh, a campaign, or a product launch — I'd love to hear about it.</p>
+        </div>
+        <div class="contact-right">
+          <div class="contact-links">
+
+            <a href="mailto:injeolmi.work@gmail.com" class="contact-link">
+              <div class="contact-link-label">
+                <div class="contact-link-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-link-name">Email</div>
+                  <div class="contact-link-handle">injeolmi.work@gmail.com</div>
+                </div>
+              </div>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 13L13 3M13 3H6M13 3v7"/>
+              </svg>
+            </a>
+
+            <a href="https://www.linkedin.com/in/animare-443049408/" target="_blank" rel="noopener" class="contact-link">
+              <div class="contact-link-label">
+                <div class="contact-link-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="2" width="20" height="20" rx="3"/>
+                    <path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-link-name">LinkedIn</div>
+                  <div class="contact-link-handle">linkedin.com/in/animare</div>
+                </div>
+              </div>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 13L13 3M13 3H6M13 3v7"/>
+              </svg>
+            </a>
+
+            <a href="https://www.fiverr.com/s/wkp0vXo" target="_blank" rel="noopener" class="contact-link">
+              <div class="contact-link-label">
+                <div class="contact-link-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M8 12h8M12 8v8"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-link-name">Fiverr</div>
+                  <div class="contact-link-handle">fiverr.com/animare</div>
+                </div>
+              </div>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 13L13 3M13 3H6M13 3v7"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">Animare</a>
+    <p class="footer-copy">© 2025 Animare. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
